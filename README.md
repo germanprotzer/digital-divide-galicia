@@ -1,96 +1,96 @@
-# Digital Divide in Galicia: A Comparison with Spain (2022–2026) 📶
+# Brecha digital en Galicia: comparación con España (2022–2026) 📶
 
-An Excel and Power Query project exploring household access to digital technologies in Galicia compared with Spain.
+Proyecto de Excel y Power Query para analizar el acceso de los hogares a distintas tecnologías digitales en Galicia y compararlo con el conjunto de España.
 
-## Project overview
+## Descripción del proyecto
 
-This project examines five indicators of household technology access across Galicia and Spain from 2022 to 2026. The goal is to prepare a reliable, traceable dataset and use it to compare regional results with the national picture over time.
+Este proyecto estudia cinco indicadores de equipamiento tecnológico de los hogares en Galicia y España durante el periodo 2022–2026. El objetivo es preparar un conjunto de datos fiable y trazable, y utilizarlo para comparar la evolución de Galicia respecto al contexto nacional.
 
-The project is part of a practical portfolio focused on Excel, data preparation, business analysis and BI foundations.
+Forma parte de un portfolio práctico centrado en Excel, preparación de datos, análisis de negocio y fundamentos de Business Intelligence.
 
-## Questions to explore
+## Preguntas que queremos responder
 
-- How does Galicia compare with Spain across the selected digital-access indicators?
-- Is the gap between Galicia and Spain narrowing, widening or remaining stable?
-- Which technologies show the largest differences?
-- How have the indicators evolved between 2022 and 2026?
+- ¿Cómo se compara Galicia con España en los indicadores seleccionados?
+- ¿La diferencia entre Galicia y España se reduce, aumenta o se mantiene?
+- ¿En qué tecnologías se observan las mayores diferencias?
+- ¿Cómo han evolucionado los indicadores entre 2022 y 2026?
 
-These are analysis questions, not conclusions. Findings will be added after the data validation and comparison are complete.
+Estas son preguntas de análisis, no conclusiones. Los resultados se incorporarán cuando los cálculos y las comparaciones estén terminados y validados.
 
-## Dataset
+## Datos y fuente
 
-**Source:** Instituto Galego de Estatística (IGE), table **T4780 – Equipamiento tecnológico de los hogares**, based on the Spanish household ICT equipment and use survey conducted by the Instituto Nacional de Estadística (INE).
+**Fuente:** Instituto Galego de Estatística (IGE), tabla **T4780 – Equipamiento tecnológico de los hogares**, basada en la encuesta sobre equipamiento y uso de tecnologías de información y comunicación en los hogares del Instituto Nacional de Estadística (INE).
 
-**Geographical scope:** Galicia and Spain  
-**Period:** 2022–2026  
-**Indicators:** 5  
-**Expected analytical records:** 50 (5 indicators × 5 years × 2 territories)
+- **Ámbito geográfico:** Galicia y España.
+- **Periodo:** 2022–2026.
+- **Indicadores:** 5.
+- **Registros analíticos esperados:** 50 (5 indicadores × 5 años × 2 territorios).
 
-The indicators cover households with:
-1. Any type of computer
-2. Internet access
-3. Broadband connection
-4. Fixed telephone
-5. Mobile telephone
+Los cinco indicadores son:
+1. Viviendas con algún tipo de ordenador.
+2. Viviendas con acceso a Internet.
+3. Viviendas con conexión de banda ancha.
+4. Viviendas con teléfono fijo.
+5. Viviendas con teléfono móvil.
 
-**Important methodological note:** The published percentages refer to households with at least one member aged 15 to 74. The denominator and survey methodology must be considered when interpreting the results.
+**Nota metodológica importante:** los porcentajes publicados se refieren a viviendas en las que reside al menos una persona de entre 15 y 74 años. Esta población de referencia debe tenerse en cuenta al interpretar los resultados.
 
-The original source data is retained separately from the transformed analytical table. No sales, market-share or other synthetic business figures are introduced.
+Los datos originales se conservan separados de la tabla transformada para el análisis. No se incorporan cifras sintéticas de ventas, cuotas de mercado ni otros datos empresariales inventados.
 
-## Tools and techniques
+## Herramientas y técnicas
 
-- Microsoft Excel
-- Power Query
-- Data cleaning and transformation
-- Unpivoting columns (wide-to-long transformation)
-- Data types and data-quality checks
-- PivotTables
-- Comparative analysis and dashboard design (planned)
+- Microsoft Excel.
+- Power Query.
+- Limpieza y transformación de datos.
+- Anulación de dinamización de columnas (transformación de formato ancho a formato largo).
+- Asignación de tipos de datos y controles de calidad.
+- Tablas dinámicas.
+- Análisis comparativo y diseño de dashboard (pendiente).
 
-## Workbook structure
+## Estructura del libro de Excel
 
-The working Excel file is organised into four sheets:
+El archivo de trabajo se organiza en cuatro hojas:
 
-| Sheet | Purpose |
+| Hoja | Finalidad |
 |---|---|
-| `Raw_Data` | Original source data, preserved as published |
-| `Clean_Data` | Tidy analytical table produced with Power Query |
-| `Analysis` | PivotTable and comparative calculations |
-| `Dashboard` | Final visual summary (planned) |
+| `Raw_Data` | Datos originales de la fuente, conservados sin modificar |
+| `Clean_Data` | Tabla analítica limpia creada con Power Query |
+| `Analysis` | Tabla dinámica y cálculos comparativos |
+| `Dashboard` | Visualización final (pendiente) |
 
-The cleaned table is named `tbl_BrechaDigital` and uses the fields `Indicador`, `Año`, `Territorio` and `Valor`.
+La tabla limpia se llama `tbl_BrechaDigital` y utiliza los campos `Indicador`, `Año`, `Territorio` y `Valor`.
 
-Values are stored on the source percentage scale (0–100). They should not be converted to Excel percentage formatting without first dividing by 100.
+Los valores se almacenan en la escala porcentual original (0–100). No deben convertirse directamente al formato de porcentaje de Excel, ya que, por ejemplo, un valor de 84,5 se mostraría incorrectamente como 8450 %.
 
-## Repository structure
+## Estructura del repositorio
 
-- `01_Data/` — source, data scope, definitions and preparation notes.
-- `02_Analysis/` — analytical questions, comparison approach and findings.
-- `03_Dashboard/` — planned dashboard layout and visualisation notes.
+- `01_Data/` — fuente, alcance, definiciones y notas sobre la preparación de los datos.
+- `02_Analysis/` — preguntas analíticas, metodología de comparación y resultados.
+- `03_Dashboard/` — planificación del dashboard y criterios de visualización.
 
-## Current status
+## Estado actual del proyecto
 
-- [x] Source data imported into Excel.
-- [x] Original data retained in `Raw_Data`.
-- [x] Power Query transformation completed.
-- [x] Clean table created with 50 records and validated column types.
-- [x] Initial PivotTable created in `Analysis`.
-- [ ] Finalise PivotTable layout and remove misleading grand totals/subtotals.
-- [ ] Calculate and interpret Galicia–Spain gaps and year-on-year changes.
-- [ ] Build and review the dashboard.
-- [ ] Document final findings and limitations.
+- [x] Datos de la fuente importados en Excel.
+- [x] Datos originales conservados en la hoja `Raw_Data`.
+- [x] Transformación de datos completada en Power Query.
+- [x] Tabla limpia creada con 50 registros y tipos de datos revisados.
+- [x] Tabla dinámica inicial creada en `Analysis`.
+- [ ] Finalizar el diseño de la tabla dinámica y eliminar subtotales y totales generales que puedan inducir a error.
+- [ ] Calcular e interpretar las diferencias entre Galicia y España y las variaciones interanuales.
+- [ ] Construir y revisar el dashboard.
+- [ ] Documentar las conclusiones y limitaciones finales.
 
-This status reflects the work completed so far; the analysis and dashboard are not yet presented as finished.
+Este estado refleja el trabajo realizado hasta el momento. El análisis comparativo y el dashboard todavía no están terminados.
 
-## Data quality and transparency
+## Calidad y transparencia de los datos
 
-- Keep the original source data unchanged.
-- Record source, period, geography, definitions and relevant methodological notes.
-- Distinguish published data from calculations derived during analysis.
-- Do not interpret the sum of percentages across different years as a meaningful total.
-- Document any limitations before drawing conclusions.
+- Conservar los datos originales de la fuente sin modificarlos.
+- Documentar la fuente, el periodo, el ámbito geográfico, las definiciones y las notas metodológicas relevantes.
+- Diferenciar los datos publicados de los cálculos derivados durante el análisis.
+- No interpretar la suma de porcentajes de distintos años como un total con significado analítico.
+- Documentar las limitaciones antes de extraer conclusiones.
 
-## Author
+## Autor
 
 **German Protzer**  
-Data Analytics | Excel | Power Query | Power BI
+Análisis de Datos | Excel | Power Query | Power BI
