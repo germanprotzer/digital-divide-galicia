@@ -1,27 +1,27 @@
 # Dashboard 📈
 
-This folder documents the planned visual presentation for the **Digital Divide in Galicia** analysis.
+Esta carpeta documenta la planificación de la visualización final del proyecto **Brecha digital en Galicia**.
 
-## Objective
+## Objetivo
 
-Create a clear, compact dashboard that allows a reader to compare Galicia with Spain across five household technology-access indicators over 2022–2026.
+Crear un dashboard claro y compacto que permita comparar Galicia con España en cinco indicadores de equipamiento tecnológico de los hogares durante el periodo 2022–2026.
 
-## Planned content
+## Contenido previsto
 
-- **KPI / context area:** period, territories and source/methodology note.
-- **Indicator comparison:** Galicia and Spain trends for each technology-access indicator.
-- **Regional gap:** difference in percentage points between Galicia and Spain by year and indicator.
-- **Key observations:** a small number of evidence-based findings, added after the analysis is validated.
+- **Área de contexto:** periodo analizado, territorios, fuente y nota metodológica.
+- **Comparación por indicador:** evolución de Galicia y España para cada uno de los cinco indicadores.
+- **Brecha territorial:** diferencia en puntos porcentuales entre Galicia y España por año e indicador.
+- **Principales observaciones:** una selección breve de resultados respaldados por el análisis, que se incorporará cuando los cálculos estén validados.
 
-## Visualisation principles
+## Criterios de visualización
 
-- Use consistent scales and labels when comparing territories.
-- Make the year and indicator clear in every chart.
-- Label the regional difference in percentage points.
-- Avoid clutter and unnecessary decoration.
-- Include the source and the survey population note.
-- Do not imply that a descriptive association establishes a cause.
+- Mantener escalas coherentes al comparar territorios.
+- Identificar claramente el año y el indicador en cada gráfico.
+- Expresar la diferencia territorial en puntos porcentuales.
+- Evitar elementos decorativos y gráficos innecesariamente recargados.
+- Incluir la fuente y la población de referencia de la encuesta.
+- No sugerir relaciones de causa y efecto que los datos no demuestran.
 
-## Status
+## Estado
 
-The dashboard has not been built yet. The layout and visuals will be selected after the PivotTable and derived comparisons in the `Analysis` sheet have been completed and checked.
+El dashboard todavía no está construido. La selección definitiva de gráficos y su diseño se realizará después de completar y revisar la tabla dinámica y las comparaciones derivadas en la hoja `Analysis`.
