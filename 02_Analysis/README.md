@@ -1,44 +1,44 @@
-# Analysis 📊
+# Análisis 📊
 
-This folder documents the analytical approach for comparing digital technology access in Galicia and Spain from 2022 to 2026.
+Esta carpeta documenta el enfoque analítico para comparar el acceso a tecnologías digitales en los hogares de Galicia y España entre 2022 y 2026.
 
-## Analytical questions
+## Preguntas de análisis
 
-- What is the difference between Galicia and Spain for each indicator and year?
-- Does the gap narrow or widen over the period?
-- Which indicators show the largest and smallest regional differences?
-- What is the year-on-year change for each territory and indicator?
+- ¿Cuál es la diferencia entre Galicia y España para cada indicador y año?
+- ¿La brecha se reduce o aumenta a lo largo del periodo?
+- ¿Qué indicadores presentan las mayores y menores diferencias territoriales?
+- ¿Cuál es la variación interanual de cada indicador en cada territorio?
 
-## Comparison approach
+## Enfoque de comparación
 
-The cleaned dataset is structured at one record per indicator, year and territory. The initial PivotTable is organised as follows:
+El conjunto de datos limpio está estructurado con un registro por indicador, año y territorio. La tabla dinámica inicial se organiza de la siguiente manera:
 
-- **Rows:** `Indicador`, then `Año`
-- **Columns:** `Territorio`
-- **Values:** `Valor`
+- **Filas:** `Indicador` y, debajo, `Año`.
+- **Columnas:** `Territorio`.
+- **Valores:** `Valor`.
 
-The PivotTable is a starting point for comparison. Subtotals and grand totals across years should be disabled because adding percentage values from different years does not produce a meaningful analytical total.
+La tabla dinámica es el punto de partida de la comparación. Se deben desactivar los subtotales y los totales generales que sumen porcentajes de distintos años, ya que esa suma no representa un total con significado analítico.
 
-## Suggested derived measures
+## Métricas derivadas propuestas
 
-Once the PivotTable layout is finalised, calculate:
+Una vez finalizado el diseño de la tabla dinámica, calcularemos:
 
-- **Gap (percentage points):** Galicia value − Spain value.
-- **Absolute gap:** absolute value of the difference in percentage points.
-- **Year-on-year change:** current-year value − previous-year value, calculated separately for each territory and indicator.
+- **Brecha en puntos porcentuales:** valor de Galicia − valor de España.
+- **Brecha absoluta:** valor absoluto de la diferencia en puntos porcentuales.
+- **Variación interanual:** valor del año actual − valor del año anterior, calculado por separado para cada territorio e indicador.
 
-A difference between two percentages should be expressed in **percentage points**, not as a percentage change, unless a relative change is explicitly calculated.
+La diferencia entre dos porcentajes debe expresarse en **puntos porcentuales**, no como variación porcentual, salvo que se calcule expresamente una variación relativa.
 
-## Interpretation principles
+## Criterios de interpretación
 
-- Compare like with like: same indicator, year and definition.
-- Distinguish percentage-point differences from relative percentage changes.
-- Do not infer causation from descriptive comparisons.
-- Consider the survey population and methodology when interpreting regional differences.
-- Avoid treating multi-year sums of percentages as meaningful totals.
+- Comparar datos equivalentes: mismo indicador, año y definición.
+- Diferenciar las diferencias en puntos porcentuales de las variaciones porcentuales relativas.
+- No atribuir causalidad a partir de comparaciones descriptivas.
+- Tener en cuenta la población de referencia y la metodología de la encuesta.
+- No interpretar como totales significativos las sumas de porcentajes de varios años.
 
-## Current progress
+## Progreso actual
 
-The cleaned 50-row table has been loaded into Excel and an initial PivotTable has been created. The PivotTable layout still needs its subtotals and grand totals removed before the comparison is finalised.
+La tabla limpia de 50 registros ya está cargada en Excel y se ha creado una tabla dinámica inicial. Todavía hay que finalizar su configuración y retirar los subtotales y totales generales antes de completar las comparaciones.
 
-No final findings are reported in this repository yet. Conclusions will be added only after the calculations have been checked.
+Por el momento, este repositorio no presenta conclusiones definitivas. Los resultados se incorporarán una vez que los cálculos estén revisados.
