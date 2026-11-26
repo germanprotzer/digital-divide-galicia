@@ -1,53 +1,53 @@
-# Data and preparation 📂
+# Datos y preparación 📂
 
-This folder documents the dataset and the preparation decisions for the **Digital Divide in Galicia** project.
+Esta carpeta documenta el conjunto de datos y las decisiones de preparación del proyecto **Brecha digital en Galicia**.
 
-## Source
+## Fuente de los datos
 
-- **Publisher:** Instituto Galego de Estatística (IGE)
-- **Table:** T4780 – Equipamiento tecnológico de los hogares
-- **Underlying statistical operation:** Household ICT equipment and use survey by the Instituto Nacional de Estadística (INE)
-- **Territories:** Galicia and Spain
-- **Period:** 2022–2026
+- **Organismo publicador:** Instituto Galego de Estatística (IGE).
+- **Tabla:** T4780 – Equipamiento tecnológico de los hogares.
+- **Operación estadística de referencia:** encuesta sobre equipamiento y uso de tecnologías de información y comunicación en los hogares del Instituto Nacional de Estadística (INE).
+- **Territorios:** Galicia y España.
+- **Periodo:** 2022–2026.
 
-The source provides household-level percentages for five technology-access indicators. The published methodology refers to households with at least one member aged 15 to 74.
+La fuente publica porcentajes de hogares para cinco indicadores de acceso y equipamiento tecnológico. La metodología publicada toma como referencia los hogares en los que reside al menos una persona de entre 15 y 74 años.
 
-## Indicators
+## Indicadores
 
-1. Households with any type of computer
-2. Households with Internet access
-3. Households with a broadband connection
-4. Households with a fixed telephone
-5. Households with a mobile telephone
+1. Viviendas con algún tipo de ordenador.
+2. Viviendas con acceso a Internet.
+3. Viviendas con conexión de banda ancha.
+4. Viviendas con teléfono fijo.
+5. Viviendas con teléfono móvil.
 
-## Data model
+## Modelo de datos
 
-The cleaned table is in long (tidy) format:
+La tabla limpia utiliza un formato largo:
 
-| Field | Description | Data type |
+| Campo | Descripción | Tipo de dato |
 |---|---|---|
-| `Indicador` | Technology-access indicator | Text |
-| `Año` | Reference year | Whole number |
-| `Territorio` | Spain or Galicia | Text |
-| `Valor` | Published percentage value on a 0–100 scale | Decimal number |
+| `Indicador` | Indicador de acceso o equipamiento tecnológico | Texto |
+| `Año` | Año de referencia | Número entero |
+| `Territorio` | España o Galicia | Texto |
+| `Valor` | Porcentaje publicado en escala 0–100 | Número decimal |
 
-Expected grain: one record per **indicator × year × territory**. With five indicators, five years and two territories, the cleaned table contains 50 records.
+El nivel de detalle esperado es un registro por cada combinación de **indicador × año × territorio**. Con cinco indicadores, cinco años y dos territorios, la tabla contiene 50 registros.
 
-## Excel / Power Query workflow
+## Proceso de trabajo en Excel y Power Query
 
-1. Preserve the downloaded source in the `Raw_Data` worksheet.
-2. Remove non-data header and footer rows from the query input.
-3. Standardise indicator labels and column names.
-4. Unpivot the year/territory columns to create a long-format table.
-5. Split the attribute into `Año` and `Territorio`.
-6. Assign appropriate data types.
-7. Validate row count, territories, years, blanks and errors.
-8. Load the result to `Clean_Data` as `tbl_BrechaDigital`.
+1. Conservar los datos descargados de la fuente en la hoja `Raw_Data`.
+2. Retirar de la consulta las filas iniciales y finales que no forman parte de los datos.
+3. Estandarizar los nombres de los indicadores y de las columnas.
+4. Anular la dinamización de las columnas de año y territorio para obtener una tabla en formato largo.
+5. Dividir el atributo original en los campos `Año` y `Territorio`.
+6. Asignar los tipos de datos adecuados.
+7. Validar el número de filas, los territorios, los años, los valores vacíos y los errores.
+8. Cargar el resultado en `Clean_Data` como la tabla `tbl_BrechaDigital`.
 
-## Important handling note
+## Nota importante sobre los valores
 
-The `Valor` field contains values expressed as percentages on a 0–100 scale (for example, 95.4 means 95.4%). Do not apply Excel percentage formatting directly to these values, because that would display them incorrectly. If a true percentage-formatted numeric field is needed, divide by 100 in a separate derived field and document that transformation.
+El campo `Valor` contiene porcentajes en una escala de 0 a 100 (por ejemplo, 95,4 significa 95,4 %). No se debe aplicar directamente el formato de porcentaje de Excel a estos valores, porque se mostrarían incorrectamente. Si se necesita un campo numérico con formato porcentual real, habrá que dividir el valor entre 100 en una columna derivada y documentar esa transformación.
 
-## Files
+## Archivos
 
-The Excel workbook is maintained by the author and is intended to be added to this repository separately. Do not treat this README as a copy of the source dataset. Check the IGE/INE source for the original data and its current methodological notes before reusing it.
+El libro de Excel de trabajo lo mantiene el autor y se añadirá manualmente a este repositorio. Este README no sustituye ni contiene una copia del conjunto de datos original. Antes de reutilizar los datos, consulta la publicación del IGE/INE y sus notas metodológicas vigentes.
